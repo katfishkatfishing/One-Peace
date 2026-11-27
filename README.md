@@ -9,7 +9,7 @@ ARG GitHub here:
 ## Overview
 An arg inspired puzzle, alien-y sci-fi themed reverse geocache box. At first we started with the theme of treasure, then thought of geocaches. But those were already a thing, and we wanted our project to be unique so we did this reverse geocache, where you bring the box to the place then only it opens.
 The ARG itself is cosmic horror themed.
-To put it short, it's a box that only opens if you bring it to the specific coordinates (approximately).
+To put it short, it's a box that only opens if you bring it to the specific coordinates (approximately 5 metres).
 
 ### <ins>The Box</ins>
 <ul style="margin-top: -5px; margin-bottom: 0; padding-left: 10px">
@@ -70,6 +70,22 @@ Now, let's take a look outside!
     </td>
   </tr>
 </table>
+
+## Hardware Pinout (from KiCad Schematic & PCB)
+
+| Peripheral | Signal | ESP32-S31 Pad | GPIO |
+| --- | --- | --- | --- | --- |
+| Servo (`M1`) | `PWM` | Pad 61 (`IO51`) | `GPIO 51` |
+| GPS (`U2` NEO-6M) | `TxD1` -> `RX` | Pad 69 (`RX0`) | `GPIO 59` |
+| GPS (`U2` NEO-6M) | `RxD1` -> `TX` | Pad 68 (`TX0`) | `GPIO 58` |
+| USB-C (`J1`) | `D+` / `D-` | Pads 40 / 41 | Native USB |
+| LCD (`LCD1`) | `TOUCH_CS` | Pad 10 (`IO4`) | `GPIO 4` |
+| LCD (`LCD1`) | `RST` | Pad 15 (`IO9`) | `GPIO 9` |
+| LCD (`LCD1`) | `LCD_CS` | Pad 16 (`IO10`) | `GPIO 10` |
+| LCD (`LCD1`) | `MOSI` | Pad 17 (`IO11`) | `GPIO 11` |
+| LCD (`LCD1`) | `SCK` | Pad 18 (`IO12`) | `GPIO 12` |
+| LCD (`LCD1`) | `MISO` | Pad 19 (`IO13`) | `GPIO 13` |
+| LCD (`LCD1`) | `LCD_DC` | Pad 20 (`IO14`) | `GPIO 14` |
 
 
 ## BOM 💹

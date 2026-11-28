@@ -86,6 +86,7 @@ Now, let's take a look outside!
 | LCD (`LCD1`) | `SCK` | Pad 18 (`IO12`) | `GPIO 12` |
 | LCD (`LCD1`) | `MISO` | Pad 19 (`IO13`) | `GPIO 13` |
 | LCD (`LCD1`) | `LCD_DC` | Pad 20 (`IO14`) | `GPIO 14` |
+| LCD (`LCD1`) | `LED` | Pad 28 (`SD_D1`) | `PIN_LCD_BL` |
 
 
 ## BOM 💹

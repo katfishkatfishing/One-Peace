@@ -74,7 +74,7 @@ Now, let's take a look outside!
 ## Hardware Pinout (from KiCad Schematic & PCB)
 
 | Peripheral | Signal | ESP32-S31 Pad | GPIO |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | Servo (`M1`) | `PWM` | Pad 61 (`IO51`) | `GPIO 51` |
 | GPS (`U2` NEO-6M) | `TxD1` -> `RX` | Pad 69 (`RX0`) | `GPIO 59` |
 | GPS (`U2` NEO-6M) | `RxD1` -> `TX` | Pad 68 (`TX0`) | `GPIO 58` |

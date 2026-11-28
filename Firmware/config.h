@@ -21,3 +21,9 @@ constexpr int SERVO_UNLOCKED_ANGLE = 90;
 constexpr uint32_t SERVO_MOVE_HOLD_MS = 1500;
 
 constexpr bool LATCH_UNLOCKED = true;
+
+constexpr uint16_t LCD_WIDTH = 240;
+constexpr uint16_t LCD_HEIGHT = 320;
+constexpr uint8_t LCD_ROTATION = 1;
+constexpr uint32_t LCD_SPI_FREQ_HZ = 20000000; // 20 MHz
+constexpr uint32_t LCD_LOCKED_DISPLAY_MS = 3000;

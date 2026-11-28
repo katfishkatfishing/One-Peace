@@ -18,3 +18,5 @@ constexpr int PIN_LCD_MOSI = 11;
 constexpr int PIN_LCD_SCK = 12;
 constexpr int PIN_LCD_MISO = 13;
 constexpr int PIN_LCD_DC = 14;
+
+constexpr int PIN_LCD_BL = -1;

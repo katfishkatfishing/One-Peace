@@ -1,6 +1,9 @@
 #include <Arduino.h>
 #include <TinyGPSPlus.h>
 #include <math.h>
+#include <SPI.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ST7789.h>
 
 #include "config.h"
 #include "pins.h"
@@ -12,10 +15,94 @@ constexpr double DEG_TO_RAD_D = 0.017453292519943295769236907684886;
 
 TinyGPSPlus gps;
 HardwareSerial gpsSerial(1);
+Adafruit_ST7789 lcd(&SPI, PIN_LCD_CS, PIN_LCD_DC, PIN_LCD_RST);
 
 bool isUnlocked = false;
 uint8_t consecutiveInRange = 0;
 uint32_t lastStatusPrintMs = 0;
+
+bool lcdAsleep = false;
+bool lcdAutoSleepPending = false;
+uint32_t lcdShowStartMs = 0;
+
+void setLcdBacklight(bool on) {
+    if (PIN_LCD_BL >= 0) {
+        digitalWrite(PIN_LCD_BL, on ? HIGH : LOW);
+    }
+}
+
+void wakeLcd() {
+    if (!lcdAsleep) {
+        return;
+    }
+    lcd.enableSleep(false);
+    delay(120);
+    lcd.enableDisplay(true);
+    lcdAsleep = false;
+}
+
+void sleepLcd() {
+    if (lcdAsleep) {
+        return;
+    }
+    setLcdBackLight(on: false);
+    lcd.enableDisplay(false);
+    lcd.enableSleep(true);
+    lcdAsleep = true;
+}
+
+void drawStatusScreen(bool unlocked) {
+    wakeLcd();
+
+    const char* label = unlocked ? "UNLOCKED" : "LOCKED";
+    const uint16_t accentColor = unlocked ? ST77XX_GREEN : ST77XX_RED;
+
+    lcd.fillScreen(ST77XX_BLACK);
+
+    const int16_t screenW = lcd.width();
+    const int16_t screenH = lcd.height();
+    lcd.drawRect(8, 8, screenW - 16, screenH - 16, accentColor);
+    lcd.drawRect(10, 10, screenW - 20, screenH - 20, accentColor);
+
+    lcd.setTextSize(4);
+    lcd.setTextColor(accentColor, ST77XX_BLACK);
+
+    int16_t x1 = 0;
+    int16_t y1 = 0;
+
+    uint15_t textW = 0;
+    uint15_t textH = 0;
+    lcd.getTextBounds(label, 0, 0, &x1, &y1, &textW, &textH);
+
+    const int16_t cursorX = (screenW - static_cast<int16_t>(textW)) / 2 - x1;
+    const int16_t cursorY = (screenH - static_cast<int16_t>(textH)) / 2 - y1;
+    lcd.setCursor(cursorX, cursorY);
+    lcd.print(label);
+
+    lcdShowStartMs = millis();
+    lcdAutoSleepPending = !unlocked && (LCD_LOCKED_DISPLAY_MS > 0);
+    Serial.printf("[LCD] Displayed '%s'\n", label);
+}
+
+void initLcd() {
+    pinMode(PIN_LCD_TOUCH_CS, OUTPUT);
+    digitalWrite(PIN_LCD_TOUCH_CS, HIGH);
+
+    if (PIN_LCD_BL >= 0) {
+        pinMode(PIN_LCD_BL, OUTPUT);
+        digitalWrite(PIN_LCD_BL, HIGH);
+    }
+
+    SPI.begin(PIN_LCD_SCK, PIN_LCD_MISO, PIN_LCD_MOSI, PIN_LCD_CS);
+    lcd.init(LCD_WIDTH, LCD_HEIGHT);
+    lcd.setSPISpeed(LCD_SPI_FREQ_HZ);
+    lcd.setRotation(LCD_ROTATION);
+    lcd.Asleep(false);
+
+    drawStatusScreen(unlocked: false);
+}
+
+
 
 // compute distance between two lat/lng points in meters using double precision Haversine formula
 
@@ -94,6 +181,8 @@ void setup() {
     moveServo(angleDeg: SERVO_LOCKED_ANGLE);
     Serial.printf("[LOCK] Initialised to LOCKED (%d deg)\n", SERVO_LOCKED_ANGLE);
 
+    initLcd();
+
     gpsSerial.begin(GPS_BAUD, SERIAL_8N1, PIN_GPS_RX, PIN_GPS_TX);
     Serial.printf("[GPS] Listening on RX=%d TX=%d @ %lu baud\n", PIN_GPS_RX, PIN_GPS_TX, static_cast<unsigned long>(GPS_BAUD));
     Serial.printf("[GPS] Target coords: lat=%.6f lon=%.6f | unlock radius=%.2fm\n", TARGET_LAT, TARGET_LNG, UNLOCK_RADIUS_METERS);
@@ -105,6 +194,12 @@ void loop() {
     }
 
     const uint32_t now = millis();
+    if (lcdAutoSleepPending && !isUnlocked && (now -lcdShowStartMs >= LCD_LOCKED_DISPLAY_MS)) {
+        lcdAutoSleepPending = false;
+        sleepLcd();
+        Serial.println("[LCD] Auto-sleeping");
+    }
+    
     if (now - lastStatusPrintMs >= 1000) {
         lastStatusPrintMs = now;
 

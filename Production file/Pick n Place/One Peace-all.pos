@@ -1,0 +1,48 @@
+### Footprint positions - created on 2026-12-11T13:42:09 ###
+### Printed by KiCad version 10.0.3
+## Unit = mm, Angle = deg.
+## Side : All
+# Ref     Val                            Package                                                                   PosX       PosY       Rot  Side
+LCD1      HS280S010B                     C2939938_LCD-TH_HS280S010B                                            177.5800   -83.8000   90.0000  bottom
+C1        470uF                          CP_EIA-7343-43_Kemet-X_HandSolder                                     218.4000   -66.4000    0.0000  top
+C3        10uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           163.7000  -102.5000  180.0000  top
+C4        0.1uF                          C_0402_1005Metric_Pad0.74x0.62mm_HandSolder                           158.5900   -61.7600   90.0000  top
+C5        22uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           157.0900   -61.2975   90.0000  top
+C6        1uF                            C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           158.5900   -64.6600  -90.0000  top
+C7        0.1uF                          C_0402_1005Metric_Pad0.74x0.62mm_HandSolder                           153.5900   -63.1600  -90.0000  top
+C8        100nF                          C_0402_1005Metric_Pad0.74x0.62mm_HandSolder                           182.5000  -102.1000  180.0000  top
+C9        10uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           185.7000   -95.4000  180.0000  top
+C10       10uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           185.7000   -93.9000  180.0000  top
+C11       10pF                           C_0402_1005Metric_Pad0.74x0.62mm_HandSolder                           192.9250  -106.2000    0.0000  top
+C12       22uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           185.0000  -104.0000   90.0000  top
+C13       22uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           186.5250  -104.0000   90.0000  top
+C14       22uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           188.0250  -104.0000   90.0000  top
+C15       22uF                           C_0603_1608Metric_Pad1.08x0.95mm_HandSolder                           189.5250  -104.0000   90.0000  top
+D3        LED                            LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder                         171.9750   -92.5150   90.0000  top
+D4        LED                            LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder                         161.9750   -92.5150   90.0000  top
+D5        LED                            LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder                         166.9750   -92.5150   90.0000  top
+J1        USB_C_Receptacle_USB2.0_16P    USB_C_Receptacle_GCT_USB4085                                          170.5250  -103.6750    0.0000  top
+J2        U.FL                           U.FL_Molex_MCRF_73412-0110_Vertical                                   201.2900   -58.8900  -90.0000  top
+J3        Conn_01x02                     PinHeader_1x02_P2.54mm_Vertical                                       212.3000   -55.2000  -90.0000  top
+L1        1uH                            L_APV_ANR4030                                                         189.3000   -98.9000   90.0000  top
+M1        Motor_Servo                    PinHeader_1x03_P2.54mm_Vertical                                       216.0600   -55.2000   90.0000  top
+R6        470R                           R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                           168.9750   -96.2150   90.0000  top
+R7        470R                           R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                           167.8750   -95.9150   90.0000  top
+R8        470R                           R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                           166.7750   -95.9150   90.0000  top
+R9        10k                            R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           171.1750   -97.5150  180.0000  top
+R10       2k                             R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           162.7750   -99.6150    0.0000  top
+R13       5.1k                           R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           172.0750  -100.8200   90.0000  top
+R14       5.1k                           R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           179.6500  -105.5200   90.0000  top
+R17       10k                            R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           157.0900   -64.6600  -90.0000  top
+R18       0R                             R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                           155.1900   -63.7600  180.0000  top
+R19       1.6M                           R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           191.0250  -104.0000   90.0000  top
+R20       39k                            R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           192.5250  -104.0000   90.0000  top
+R21       1M                             R_0603_1608Metric                                                     194.1000  -103.9000   90.0000  top
+R22       180k                           R_0603_1608Metric_Pad0.98x0.95mm_HandSolder                           193.3000  -107.5000  180.0000  top
+SW4       SW_Push                        SW_SPST_B3U-1000P                                                     154.6900   -66.7600  -90.0000  top
+U1        AMS1117-3.3                    SOT-223-3_TabPin2                                                     179.3000   -89.9000    0.0000  top
+U2        NEO-6M-0-001_C32413118         C32413118_SMD                                                         191.7400   -64.7900    0.0000  top
+U3        TPS63020DSJR                   C15483_VSON-14_L4_0-W3_0-P0_50-BL-EP_TI_DSJ                           184.5000   -99.0500    0.0000  top
+U4        MCP73871-2CC                   QFN-20-1EP_4x4mm_P0.5mm_EP2.5x2.5mm                                   167.0250   -99.7000  180.0000  top
+U5        ESP32-S31-WROOM-3_C9900281993  C9900281993_COMM-SMD_99P-L33_0-W26_0-P0_85_ESP32-S31-MINI-1-H16R16V   170.3600   -70.3600    0.0000  top
+## End
